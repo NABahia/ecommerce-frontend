@@ -1,0 +1,90 @@
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 24px 80px;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.imageWrap {
+  width: 100%;
+  height: 237px;
+  background-color: #f5f5f5;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-black);
+}
+
+.price {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-black);
+}
+
+.buyBtn {
+  width: 100%;
+  height: 63px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.description {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--color-black);
+  white-space: pre-line;
+}
+
+.stockBadge {
+  font-size: 14px;
+  color: #444;
+}
+
+.statusText {
+  font-size: 16px;
+  text-align: center;
+  padding: 48px 0;
+}
+
+@media (min-width: 960px) {
+  .container {
+    padding: 72px 80px 104px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 808px) minmax(320px, 421px);
+    justify-content: space-between;
+    align-items: start;
+    gap: 48px;
+  }
+
+  .imageWrap {
+    height: 384px;
+  }
+}

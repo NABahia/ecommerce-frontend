@@ -1,0 +1,67 @@
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.countText {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-black);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 32px;
+}
+
+.loadMoreWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.loadMoreBtn {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--color-azul);
+  color: var(--color-azul);
+  font-size: 20px;
+  font-weight: 400;
+  padding-bottom: 2px;
+}
+
+.loadMoreBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.statusText {
+  font-size: 16px;
+  color: var(--color-black);
+  text-align: center;
+  padding: 40px 0;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 36px 80px 88px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 328px));
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1180px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 328px));
+    justify-content: space-between;
+  }
+}

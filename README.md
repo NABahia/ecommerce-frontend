@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# E-commerce Frontend (dwf-m10)
 
-## Getting Started
+Frontend de e-commerce construido con **Next.js (App Router)** y **TypeScript**, basado en el diseño de Figma `dwf-m10-desafío` y conectado a la API REST desplegada en Vercel.
 
-First, run the development server:
+## Rutas implementadas
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- `/` — Página de inicio con buscador y productos destacados
+- `/signin` — Login passwordless en dos pasos (email + código de verificación)
+- `/profile` — Edición de perfil (`Nombre Completo`, `Dirección`, `Teléfono`) e historial de órdenes
+- `/search?q={query}` — Búsqueda de productos con paginación (`ver más >`)
+- `/item/{itemId}` — Detalle del producto con botón de compra
+- `/checkout/{itemId}` — Confirmación de compra e inicio de pago con Mercado Pago
+- `/thanks` — Confirmación post-pago (también accesible vía `/checkout/success` desde `back_urls` de Mercado Pago)
+- `/checkout/failure` y `/checkout/pending` — Estados alternativos de retorno de Mercado Pago
+- `/logout` — Cierra la sesión y redirige a `/`
+
+## Variables de entorno
+
+Creá `.env.local` (o configurala en Vercel):
+
+```env
+NEXT_PUBLIC_API_BASE_URL=https://ecommerce-api-zeta-opal.vercel.app/api
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Desarrollo local
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm install
+npm run dev
+```
