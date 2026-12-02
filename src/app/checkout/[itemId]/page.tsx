@@ -37,7 +37,7 @@ function CheckoutContent() {
     setPaymentError(null);
     try {
       const orderRes = await createOrder(token, product.id);
-      const targetUrl = orderRes.sandboxUrl || orderRes.url;
+      const targetUrl = orderRes.url || orderRes.sandboxUrl;
       if (!targetUrl) {
         throw new Error("No recibimos el link de pago de Mercado Pago.");
       }
@@ -132,9 +132,8 @@ function CheckoutContent() {
           </Button>
 
           <p className={styles.testNote}>
-            Al continuar serás redirigido al Checkout Pro de Mercado Pago
-            (modo sandbox/prueba) para completar el pago con tarjetas de
-            prueba.
+            Al continuar serás redirigido al Checkout Pro de Mercado Pago para
+            completar el pago con tarjetas de prueba.
           </p>
         </div>
       ) : null}
