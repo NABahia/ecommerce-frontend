@@ -2,6 +2,8 @@
 
 Frontend de e-commerce construido con **Next.js (App Router)** y **TypeScript**, basado en el diseño de Figma `dwf-m10-desafío` y conectado a la API REST desplegada en Vercel.
 
+## Base URL producción (Vercel): `https://ecommerce-frontend-six-smoky.vercel.app/`
+
 ## Rutas implementadas
 
 - `/` — Página de inicio con buscador y productos destacados
